@@ -1,4 +1,4 @@
-import { render } from "preact";
+import { render, type ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
 import { creator, videos, interests } from "./content";
 import "./style.css";
@@ -12,7 +12,7 @@ function Icon({name}: {name: string}) {
     {name==="twitch" ? <><path d="M4 3h17v12l-5 5h-4l-3 3v-3H4z"/><path d="M11 7v6m5-6v6"/></> : name==="youtube" ? <><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></> : name==="compass" ? <><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></> : name==="dice" ? <><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/><path d="m8 5 4 2"/></> : name==="users" ? <><circle cx="9" cy="8" r="3"/><path d="M2 20v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M17 5a3 3 0 0 1 0 6m1 2a5 5 0 0 1 4 5v2"/></> : <path d="M5 12h14m-6-6 6 6-6 6"/>}
   </svg>;
 }
-function LinkButton({href,children,kind="secondary"}:{href:string;children:preact.ComponentChildren;kind?:string}) {
+function LinkButton({href,children,kind="secondary"}:{href:string;children:ComponentChildren;kind?:string}) {
   return <a class={"button "+kind} href={href} target="_blank" rel="noopener noreferrer">{children}<Icon name="arrow"/></a>;
 }
 function App() {
