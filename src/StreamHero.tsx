@@ -30,7 +30,7 @@ function getSDK(): Promise<TwitchSDK> {
 
 const twitch = "https://www.twitch.tv/"+creator.twitch;
 const parent = encodeURIComponent(window.location.hostname);
-const embedWidth = "(min-width: 432px)";
+const embedWidth = "(min-width: 436px)";
 const statusText: Record<Status,string> = {
   connecting:"Connecting to Twitch", ready:"Twitch channel", online:"Live now",
   offline:"Currently offline", unavailable:"Watch on Twitch"
@@ -66,7 +66,7 @@ export function StreamHero() {
       callbacks=[
         [sdk.Player.READY,()=>{window.clearTimeout(timeout);if(active)setStatus(s=>s==="online"||s==="offline"?s:"ready");}],
         [sdk.Player.ONLINE,()=>{window.clearTimeout(timeout);if(active){setStatus("online");setFeatured(false);}}],
-        [sdk.Player.OFFLINE,()=>{window.clearTimeout(timeout);if(active)setStatus("offline");}]
+        [sdk.Player.OFFLINE,()=>{window.clearTimeout(timeout);if(active){setStatus("offline");setFeatured(true);}}]
       ];
       callbacks.forEach(([event,cb])=>player?.addEventListener(event,cb));
     }).catch(()=>{if(active)setStatus("unavailable");});
