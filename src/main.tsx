@@ -1,5 +1,6 @@
 import { render, type ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
+import { StreamHero } from "./StreamHero";
 import { creator, videos, interests } from "./content";
 import "./style.css";
 
@@ -16,10 +17,8 @@ function LinkButton({href,children,kind="secondary"}:{href:string;children:Compo
   return <a class={"button "+kind} href={href} target="_blank" rel="noopener noreferrer">{children}<Icon name="arrow"/></a>;
 }
 function App() {
-  const [player,setPlayer]=useState(false);
   const [menu,setMenu]=useState(false);
   const [video,setVideo]=useState<string|null>(null);
-  const parent=encodeURIComponent(window.location.hostname);
   return <>
     <a class="skip" href="#main">Skip to content</a>
     <header class="header"><div class="shell nav">
@@ -29,22 +28,8 @@ function App() {
       <a class="nav-watch" href={twitch} target="_blank" rel="noopener noreferrer"><Icon name="twitch"/> Follow on Twitch</a>
     </div></header>
     <main id="main">
-      <section class="hero"><div class="stars" aria-hidden="true"/><div class="shell hero-layout">
-        <div class="hero-copy"><div class="eyebrow"><span class="spark"/> GAMING • STREAMS • ADVENTURES</div>
-          <h1>BEYOND THE<br/><span>ORDINARY.</span></h1>
-          <p class="hero-intro">I'm KingCosmic. Welcome to my corner of the universe — a home for gaming, live streams, and whatever chaos comes next.</p>
-          <div class="actions"><LinkButton href={twitch} kind="primary"><Icon name="twitch"/> Watch on Twitch</LinkButton><a class="button secondary" href="#videos"><Icon name="youtube"/> Explore videos <Icon name="arrow"/></a></div>
-          <div class="hero-foot"><span class="line"/> <span>THE NEXT ADVENTURE AWAITS</span></div>
-        </div>
-        <div class="hero-art" aria-hidden="true"><div class="orbit o1"/><div class="orbit o2"/><div class="orbit o3"/><div class="eclipse"><div class="planet"/><div class="sigil"><Crown/></div></div><span class="coordinate top">KC / 001</span><span class="coordinate bottom">THE COSMIC SIGNAL</span><span class="cross c1">+</span><span class="cross c2">+</span><span class="cross c3">+</span></div>
-      </div></section>
-      <div class="signal-bar"><div class="shell signal-inner"><span><i/> TRANSMISSION OPEN</span><span>THE KINGCOSMIC EXPERIENCE</span><span>INTO THE UNKNOWN <span class="gold">↗</span></span></div></div>
-      <section id="stream" class="section shell"><div class="section-head"><div><div class="eyebrow"><span>01 /</span> LIVE CHANNEL</div><h2>Catch the action.</h2></div><a class="text-link" href={twitch} target="_blank" rel="noopener noreferrer">Visit Twitch <Icon name="arrow"/></a></div>
-        <div class="stream-grid"><div class="player">
-          {player?<><iframe title="KingCosmic Twitch player" src={"https://player.twitch.tv/?channel="+creator.twitch+"&parent="+parent+"&autoplay=false"} allowFullScreen allow="autoplay; fullscreen" referrerPolicy="strict-origin-when-cross-origin"/><a class="player-fallback" href={twitch} target="_blank" rel="noopener noreferrer">Player not loading? Open Twitch</a></>:<div class="player-cover"><div class="player-mark"><Crown/></div><div class="player-label">KINGCOSMIC<span>TWITCH CHANNEL</span></div><button class="play" onClick={()=>setPlayer(true)} aria-label="Load Twitch player">▶</button><span class="player-note">Load the Twitch player</span></div>}
-          </div><aside class="stream-info"><div class="eyebrow purple"><Icon name="twitch"/> TWITCH</div><h3>Join the stream.</h3><p>Hang out, discover new games, and be part of the adventure. Follow the channel to catch the next broadcast.</p><div class="channel"><span class="avatar"><Crown/></span><div><strong>KingCosmic</strong><small>@{creator.twitch}</small></div></div><LinkButton href={twitch} kind="primary">Follow the channel</LinkButton><a class="text-link" href={twitch+"/videos"} target="_blank" rel="noopener noreferrer">Past broadcasts <Icon name="arrow"/></a></aside></div>
-      </section>
-      <section id="videos" class="section shell"><div class="section-head"><div><div class="eyebrow"><span>02 /</span> ON DEMAND</div><h2>Beyond the stream.</h2><p>Highlights, playthroughs, and moments worth revisiting.</p></div>{creator.youtube&&<a class="text-link" href={creator.youtube} target="_blank" rel="noopener noreferrer">YouTube channel <Icon name="arrow"/></a>}</div>
+      <StreamHero/>
+      <section id="videos" class="section shell"><div class="section-head"><div><div class="eyebrow"><span>02 /</span> ON DEMAND</div><h2>Latest from YouTube.</h2><p>Highlights, playthroughs, and moments worth revisiting.</p></div>{creator.youtube&&<a class="text-link" href={creator.youtube} target="_blank" rel="noopener noreferrer">YouTube channel <Icon name="arrow"/></a>}</div>
       {videos.length ? <div class="video-grid">{videos.map(v=><article class="video-card" key={v.id}>{video===v.id?<iframe title={v.title} src={"https://www.youtube-nocookie.com/embed/"+v.id+"?autoplay=1"} allow="autoplay; encrypted-media; fullscreen" allowFullScreen/>:<button class="thumbnail" onClick={()=>setVideo(v.id)} aria-label={"Play "+v.title}><img src={"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg"} alt="" loading="lazy"/><span>▶</span></button>}<h3>{v.title}</h3><p>{v.description}</p></article>)}</div>:<div class="video-empty"><div class="video-symbol"><Icon name="youtube"/></div><div><div class="eyebrow">THE VIDEO ARCHIVE</div><h3>More adventures await.</h3><p>{creator.youtube?"Explore the channel for videos and highlights.":"YouTube channel details are coming soon. In the meantime, explore past Twitch broadcasts."}</p></div><LinkButton href={creator.youtube||twitch+"/videos"}>{creator.youtube?"Open YouTube":"Browse broadcasts"}</LinkButton></div>}
       </section>
       <section id="games" class="section shell"><div class="section-head"><div><div class="eyebrow"><span>03 /</span> GAME WORLDS</div><h2>What I play.</h2></div></div><div class="interest-grid">{interests.map(i=><article key={i.index} class="interest"><div class="interest-top"><Icon name={i.icon}/><span>{i.index}</span></div><div class="interest-art" aria-hidden="true"><span/><span/><span/></div><div class="eyebrow">{i.label}</div><h3>{i.title}</h3><p>{i.text}</p></article>)}</div></section>

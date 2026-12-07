@@ -9,3 +9,6 @@ Acceptance: every visible channel link belongs to KingCosmic; real videos play.
 Optional live status, recent video feed, schedule and Discord if desired. Avoid API secrets in browser. Prefer no paid backend.
 ## 1.0 — Launch
 Phone and desktop review, accessibility checks, custom domain configuration after owner approval.
+
+## 0.1.1 — Stream-first home
+Twitch player is the hero, muted autoplay where supported, optional chat, live/offline player events, narrow-screen watch link, YouTube directly below. Acceptance: compliant player size, no fake status, production build and mobile review. Offline featured video is configurable; automatic VOD selection and live title/game metadata remain 0.3 tasks.

@@ -1,10 +1,15 @@
 # Tasks
 - [x] Implement responsive creator landing page and cosmic visual identity.
-- [x] Add opt-in Twitch player and direct channel/VOD links.
+- [x] Add Twitch player and direct channel/VOD links.
 - [x] Implement configurable YouTube archive and honest empty state.
 - [x] Add about and provisional gaming interests.
 - [x] Add project documentation.
-- [ ] Verify production build and browser/phone behavior.
+- [x] Verify initial production build on Render.
+- [x] Move Twitch to stream-first hero with muted autoplay, live/offline events and optional chat.
+- [x] Add narrow-screen Twitch fallback and offline broadcast links.
+- [ ] Verify updated production build and browser/phone behavior.
+- [ ] Add featured offline video and optional automatic latest VOD discovery.
+- [ ] Integrate stream title/game metadata and schedule if desired.
 - [ ] Confirm channel URLs and add actual video IDs.
 - [ ] Review branding and game categories with owner.
 - [ ] Connect custom domain after approval.
